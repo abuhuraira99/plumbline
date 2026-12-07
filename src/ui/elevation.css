@@ -1,0 +1,15 @@
+/* The Elevation: the plumb line and the eight-course wall. */
+.elevation { position: relative; }
+.elevation-svg { width: 100%; height: auto; touch-action: none; user-select: none; overflow: visible; }
+.ev-label { font-family: var(--font); font-stretch: 72%; font-weight: 640; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ink-2); }
+.ev-course-name { font-family: var(--font); font-stretch: 85%; font-weight: 640; font-size: 17px; fill: var(--ink); }
+.ev-idx { fill: var(--ink-3); font-weight: 560; }
+.ev-score { font-family: var(--font); font-stretch: 125%; font-weight: 800; font-size: 21px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.ev-lean { font-family: var(--font); font-stretch: 125%; font-weight: 820; font-size: 26px; letter-spacing: -0.02em; fill: var(--chalk); }
+.ev-course { transition: opacity 260ms var(--ease), transform 420ms var(--ease); }
+.ev-dim { animation: ev-draw 700ms var(--ease) both; }
+@keyframes ev-draw { from { opacity: 0; } }
+.ev-bob { outline: none; }
+.ev-bob.is-live { cursor: grab; }
+.ev-bob.is-live:active { cursor: grabbing; }
+.ev-bob:focus-visible path:last-of-type { stroke: var(--chalk); stroke-width: 2.6; }
