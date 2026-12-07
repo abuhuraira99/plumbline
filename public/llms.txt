@@ -1,0 +1,10 @@
+# Plumbline
+
+> Plumbline is a free, private business health check for organisations of 5 to 200 people. It asks 56 questions across eight disciplines (security, IT operations, data, metrics and reporting, AI readiness, customer experience, delivery, team health) and turns weak answers into a scored readout, a risk register, a 90-day sprint plan, a metric tree, AI prompts, runbooks and a printable board report. Everything runs in the browser; answers are never sent to a server.
+
+## Pages
+
+- [Home](/): what Plumbline measures and what you leave with
+- [Method](/method): how every score, risk and plan item is calculated
+- [Privacy](/privacy): where data lives and what the server sees
+- [Sample readout](/app/sample): a fictional clinic measured over two quarters
