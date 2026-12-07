@@ -1,0 +1,632 @@
+{
+  "version": "2026.12",
+  "roles": ["Owner", "Operations", "IT lead", "Analyst", "Designer", "Project lead", "Team lead"],
+  "disciplines": [
+    {
+      "id": "security",
+      "index": "01",
+      "name": "Security",
+      "short": "SEC",
+      "question": "Could a stolen password, a lost laptop or ransomware stop you?",
+      "frame": "NIST Cybersecurity Framework functions and the CIA triad",
+      "course": "Foundations of Cybersecurity"
+    },
+    {
+      "id": "itops",
+      "index": "02",
+      "name": "IT operations",
+      "short": "IT",
+      "question": "When something breaks, does it get fixed once, or every week?",
+      "frame": "Help-desk practice: troubleshooting, documentation, hardware and networks",
+      "course": "Technical Support Fundamentals · Crash Course on Python"
+    },
+    {
+      "id": "data",
+      "index": "03",
+      "name": "Data",
+      "short": "DAT",
+      "question": "Is there one version of the truth, and is it handled with care?",
+      "frame": "The data life cycle: plan, capture, manage, analyse, archive, destroy",
+      "course": "Foundations: Data, Data, Everywhere"
+    },
+    {
+      "id": "insight",
+      "index": "04",
+      "name": "Metrics & reporting",
+      "short": "MET",
+      "question": "Do leaders see the right numbers in time to act on them?",
+      "frame": "North-star metrics, stakeholder requirements, monitoring and the PACE workflow",
+      "course": "Foundations of Business Intelligence · Foundations of Data Science"
+    },
+    {
+      "id": "ai",
+      "index": "05",
+      "name": "AI readiness",
+      "short": "AI",
+      "question": "Is AI saving your team time, safely?",
+      "frame": "How AI works, the five-step prompting framework and responsible use",
+      "course": "Introduction to AI · Start Writing Prompts like a Pro"
+    },
+    {
+      "id": "customer",
+      "index": "06",
+      "name": "Customer experience",
+      "short": "CX",
+      "question": "Do you build for the people you serve, or for your guesses about them?",
+      "frame": "User-centred design, accessibility, inclusive design and design sprints",
+      "course": "Foundations of User Experience (UX) Design"
+    },
+    {
+      "id": "delivery",
+      "index": "07",
+      "name": "Delivery",
+      "short": "DEL",
+      "question": "Do projects finish, on purpose and on time?",
+      "frame": "The project life cycle, methodology choice and Agile values",
+      "course": "Foundations of Project Management · Foundations of Agile Project Management"
+    },
+    {
+      "id": "team",
+      "index": "08",
+      "name": "Team health",
+      "short": "TEAM",
+      "question": "Can people speak up, rely on each other and grow?",
+      "frame": "Google's research on effective teams and the manager mindset",
+      "course": "Create a High-Performing Team"
+    }
+  ],
+  "questions": [
+    {
+      "id": "SEC-01", "discipline": "security", "weight": 3,
+      "prompt": "How do staff sign in to email and key business accounts?",
+      "options": ["Passwords only, often shared between people", "Personal passwords, no second step", "Two-step sign-in on email and some key accounts", "Two-step sign-in enforced on every business account"],
+      "why": "Stolen or guessed passwords are the most common way into a small organisation. A second sign-in step stops most of these attempts.",
+      "framework": "NIST CSF · Protect · Identity and access",
+      "fix": "Turn on enforced two-step sign-in for every email account this week, starting with the owner and finance.",
+      "risk": { "title": "Account takeover through a stolen or shared password", "impact": 5, "cia": ["C", "I"] },
+      "story": { "title": "Enforce two-step sign-in on all business accounts", "points": 3, "owner": "IT lead" },
+      "metric": { "name": "Accounts with enforced two-step sign-in", "target": "100%" }
+    },
+    {
+      "id": "SEC-02", "discipline": "security", "weight": 3,
+      "prompt": "If your main files or systems were lost today, how would you get them back?",
+      "options": ["We wouldn't; there is no backup", "Someone copies files now and then", "Automatic backups, but we've never tried a restore", "Automatic off-site backups, with a restore tested in the last three months"],
+      "why": "Ransomware, theft and a dead drive all end the same way without a backup. A backup nobody has restored is a hope, not a plan.",
+      "framework": "NIST CSF · Recover · Recovery planning",
+      "fix": "Pick the three systems you can't run without, set up automatic off-site backup, and restore one file to prove it works.",
+      "risk": { "title": "Permanent loss of critical data after ransomware, theft or failure", "impact": 5, "cia": ["A", "I"] },
+      "story": { "title": "Set up and test-restore off-site backups for critical data", "points": 5, "owner": "IT lead" },
+      "metric": { "name": "Days since last successful test restore", "target": "90 or fewer" }
+    },
+    {
+      "id": "SEC-03", "discipline": "security", "weight": 2,
+      "prompt": "When someone leaves or changes role, what happens to their access?",
+      "options": ["Nothing formal; old accounts stay open", "We close the main ones, sometimes late", "A leaver checklist exists and is mostly followed", "Access is removed the same day and reviewed every quarter"],
+      "why": "Accounts that outlive the job are an open door, and access beyond what a role needs turns one mistake into a large one.",
+      "framework": "NIST CSF · Protect · Least privilege",
+      "fix": "Write a one-page joiner, mover and leaver checklist, then run it today against everyone who left this year.",
+      "risk": { "title": "Former staff or over-privileged accounts misused", "impact": 4, "cia": ["C"] },
+      "story": { "title": "Create a joiner-mover-leaver checklist and remove stale accounts", "points": 3, "owner": "Operations" },
+      "metric": { "name": "Stale accounts found in the quarterly review", "target": "0" }
+    },
+    {
+      "id": "SEC-04", "discipline": "security", "weight": 2,
+      "prompt": "How ready are staff to spot a phishing message or a fake payment request?",
+      "options": ["Nobody has talked about it", "We've warned people informally", "Short training once a year", "Regular short training, and an easy way to report suspicious messages"],
+      "why": "Social engineering targets people rather than systems. Many attacks on small organisations start with one convincing message.",
+      "framework": "NIST CSF · Protect · Awareness and training",
+      "fix": "Run a 20-minute session with real examples and set up one address or chat channel for reporting suspicious messages.",
+      "risk": { "title": "Fraudulent payment or malware from a phishing message", "impact": 4, "cia": ["C", "I"] },
+      "story": { "title": "Run a phishing awareness session and open a reporting channel", "points": 2, "owner": "Team lead" },
+      "metric": { "name": "Suspicious messages reported per month", "target": "Rising, then steady" }
+    },
+    {
+      "id": "SEC-05", "discipline": "security", "weight": 2,
+      "prompt": "How do computers, phones and the website get security updates?",
+      "options": ["Updates are often ignored or postponed", "People update when they remember", "Automatic updates on most devices", "Automatic updates everywhere, checked monthly, unsupported systems retired"],
+      "why": "Attackers use known holes that updates already close. Software that no longer gets updates never gets fixed.",
+      "framework": "NIST CSF · Protect · Platform security",
+      "fix": "Switch on automatic updates for operating systems and browsers on every device, and list anything that no longer gets updates.",
+      "risk": { "title": "Compromise through a known, unpatched weakness", "impact": 4, "cia": ["I", "A"] },
+      "story": { "title": "Turn on automatic updates and retire unsupported systems", "points": 3, "owner": "IT lead" },
+      "metric": { "name": "Devices fully up to date", "target": "95% or more" }
+    },
+    {
+      "id": "SEC-06", "discipline": "security", "weight": 2,
+      "prompt": "Do you have a list of your devices, accounts and the software you pay for?",
+      "options": ["No list", "Partly, in someone's head or inbox", "A spreadsheet, updated now and then", "A maintained inventory with an owner for each item"],
+      "why": "You can't protect, update or recover what you don't know you have.",
+      "framework": "NIST CSF · Identify · Asset management",
+      "fix": "Start a shared sheet of devices, accounts and subscriptions with one named owner on each line.",
+      "risk": { "title": "Unknown devices and accounts left unprotected", "impact": 3, "cia": ["A"] },
+      "story": { "title": "Build an inventory of devices, accounts and subscriptions", "points": 2, "owner": "Operations" }
+    },
+    {
+      "id": "SEC-07", "discipline": "security", "weight": 2,
+      "prompt": "If you suspected a breach tomorrow, would people know what to do?",
+      "options": ["No; we'd work it out on the day", "We'd call whoever is technical", "A rough written plan exists", "A written plan with contacts, and we've walked through it once"],
+      "why": "The first hour decides how bad an incident gets. A one-page playbook prevents decisions made in panic.",
+      "framework": "NIST CSF · Respond · Incident management",
+      "fix": "Write a one-page incident playbook (who to call, what to disconnect, who speaks to customers) and walk through it once as a team.",
+      "risk": { "title": "A small incident becomes a major one through a slow, confused response", "impact": 4, "cia": ["C", "I", "A"] },
+      "story": { "title": "Write and rehearse a one-page incident response playbook", "points": 3, "owner": "Owner" }
+    },
+
+    {
+      "id": "IT-01", "discipline": "itops", "weight": 2,
+      "prompt": "When something breaks, how do people get help?",
+      "options": ["They ask whoever is nearby", "One go-to person, by phone or chat", "A shared channel or inbox for IT requests", "Requests are logged as tickets and tracked to closure"],
+      "why": "Without one path, the same problem gets solved three times and the person who fixes things becomes a bottleneck.",
+      "framework": "IT support · Ticketing",
+      "fix": "Create one shared inbox or form for IT requests and log every request, even the quick ones.",
+      "story": { "title": "Set up a single IT request channel with basic ticket tracking", "points": 2, "owner": "IT lead" },
+      "metric": { "name": "Median time to resolve an IT request", "target": "Under one working day" }
+    },
+    {
+      "id": "IT-02", "discipline": "itops", "weight": 3,
+      "prompt": "Are shared passwords, network settings and how-tos written down somewhere safe?",
+      "options": ["Only in people's heads", "Scattered across chats and notes", "In a shared document, not well secured", "In a password manager and a maintained knowledge base"],
+      "why": "When the one person who knows is ill or leaves, work stops. Documentation turns a person into a process.",
+      "framework": "IT support · Documentation",
+      "fix": "Move shared credentials into a team password manager and write up the five most-asked how-tos.",
+      "risk": { "title": "Critical knowledge held by one person", "impact": 4, "cia": ["A", "C"] },
+      "story": { "title": "Move shared credentials to a password manager and write the top five how-tos", "points": 3, "owner": "IT lead" }
+    },
+    {
+      "id": "IT-03", "discipline": "itops", "weight": 1,
+      "prompt": "How old and how consistent are the computers people work on?",
+      "options": ["Mixed ages, some failing, no plan", "Replaced only when they break", "Mostly under five years old, replaced when slow", "A replacement cycle and a standard setup for new devices"],
+      "why": "Old hardware fails at the worst moment and slows everyone down. A standard setup makes support predictable.",
+      "framework": "IT support · Hardware lifecycle",
+      "fix": "Record each device's age in the inventory and budget to replace the oldest three.",
+      "risk": { "title": "Ageing hardware fails without warning", "impact": 3, "cia": ["A"] },
+      "story": { "title": "Create a device replacement plan and a standard setup", "points": 2, "owner": "Operations" }
+    },
+    {
+      "id": "IT-04", "discipline": "itops", "weight": 2,
+      "prompt": "How is your office internet and Wi-Fi set up?",
+      "options": ["One Wi-Fi password that everyone, visitors included, uses", "One network, password rarely changed", "A separate guest Wi-Fi; router admin password changed", "Separate staff and guest networks, an updated router and a backup connection"],
+      "why": "A shared network puts every visitor's device next to your files, and a single connection means one outage stops all work.",
+      "framework": "Networking · Wi-Fi and TCP/IP",
+      "fix": "Create a guest network, change the router's admin password and update its firmware.",
+      "risk": { "title": "Network intrusion or a full stop when the connection fails", "impact": 3, "cia": ["C", "A"] },
+      "story": { "title": "Separate guest Wi-Fi and harden the router", "points": 2, "owner": "IT lead" }
+    },
+    {
+      "id": "IT-05", "discipline": "itops", "weight": 1,
+      "prompt": "How is software installed and paid for?",
+      "options": ["Anyone installs anything, cracked copies included", "Mostly legitimate, but nobody tracks it", "Licensed software, roughly tracked", "An approved list, licences tracked, installs managed centrally"],
+      "why": "Cracked and unmanaged software is a common route for malware and a legal risk.",
+      "framework": "IT support · Software management",
+      "fix": "List the software in use, remove anything unlicensed and agree an approved list.",
+      "risk": { "title": "Malware or legal exposure from unmanaged software", "impact": 3, "cia": ["I"] },
+      "story": { "title": "Agree an approved software list and remove unlicensed copies", "points": 2, "owner": "IT lead" }
+    },
+    {
+      "id": "IT-06", "discipline": "itops", "weight": 1,
+      "prompt": "When a problem keeps coming back, does anyone find the root cause?",
+      "options": ["We restart and hope", "The same fix gets reapplied", "Someone digs in for the big problems", "Recurring issues are investigated and the fix is written up"],
+      "why": "Asking questions, isolating the problem and writing down the fix stops the same fire from burning every week.",
+      "framework": "IT support · Troubleshooting",
+      "fix": "Pick the most annoying repeat problem, isolate its cause and write the fix where everyone can find it.",
+      "story": { "title": "Root-cause the top recurring IT problem and document the fix", "points": 2, "owner": "IT lead" }
+    },
+    {
+      "id": "IT-07", "discipline": "itops", "weight": 1,
+      "prompt": "How much repetitive admin work is automated?",
+      "options": ["Everything is manual", "A few spreadsheet formulas", "Some tasks run on schedules or simple scripts", "Repetitive tasks are automated and the scripts are documented"],
+      "why": "A short script, often a few lines of Python, can take hours of copying and renaming off someone's week.",
+      "framework": "Automation · Python scripting",
+      "fix": "List three tasks someone repeats every week and automate the simplest one.",
+      "story": { "title": "Automate one weekly repetitive task", "points": 3, "owner": "IT lead" },
+      "metric": { "name": "Hours of manual admin saved per month", "target": "8 or more" }
+    },
+
+    {
+      "id": "DAT-01", "discipline": "data", "weight": 3,
+      "prompt": "Where does your key business data (customers, sales, stock) live?",
+      "options": ["In many personal files and chats", "A few spreadsheets that disagree", "One main system, with side spreadsheets", "One agreed system of record for each kind of data"],
+      "why": "When two files disagree, every decision starts with an argument about which one is right.",
+      "framework": "Data life cycle · Manage",
+      "fix": "Name one system of record for customers and one for money, and stop editing the copies.",
+      "risk": { "title": "Decisions made on conflicting versions of key data", "impact": 3, "cia": ["I"] },
+      "story": { "title": "Agree a system of record for customer and financial data", "points": 3, "owner": "Operations" }
+    },
+    {
+      "id": "DAT-02", "discipline": "data", "weight": 2,
+      "prompt": "How much do you trust the numbers in those systems?",
+      "options": ["Not much; we fix them by hand before every report", "Errors are common but known", "Mostly right; checked before big decisions", "Entry rules and regular checks keep the data clean"],
+      "why": "Bad data at the point of entry costs more at every step after it.",
+      "framework": "Data life cycle · Capture",
+      "fix": "Add required fields and dropdowns to the forms where most errors start.",
+      "risk": { "title": "Reports built on inaccurate data", "impact": 3, "cia": ["I"] },
+      "story": { "title": "Add validation to data entry forms and run a clean-up", "points": 3, "owner": "Operations" }
+    },
+    {
+      "id": "DAT-03", "discipline": "data", "weight": 1,
+      "prompt": "Before collecting data, do you decide what you need and why?",
+      "options": ["We collect whatever is easy", "Rarely", "For big projects", "Always: purpose, owner and how long we keep it"],
+      "why": "Planning what to collect avoids hoarding data you can't use and missing the data you need.",
+      "framework": "Data life cycle · Plan",
+      "fix": "For your next form or survey, write one line on what each field is for.",
+      "story": { "title": "Write a short data plan for each main data source", "points": 2, "owner": "Operations" }
+    },
+    {
+      "id": "DAT-04", "discipline": "data", "weight": 3,
+      "prompt": "How is personal data about customers, patients or staff protected?",
+      "options": ["Anyone can see and copy it", "Some files are restricted", "Access limited by role; most of it stored securely", "Access by role, stored securely and kept only as long as needed"],
+      "why": "Personal data is the most damaging thing to lose, for the people it describes and for the trust they place in you.",
+      "framework": "Data ethics · Privacy and stewardship",
+      "fix": "Find where personal data lives and restrict each folder to the roles that need it.",
+      "risk": { "title": "Exposure of customers', patients' or staff's personal data", "impact": 5, "cia": ["C"] },
+      "story": { "title": "Map personal data and restrict access by role", "points": 3, "owner": "Owner" }
+    },
+    {
+      "id": "DAT-05", "discipline": "data", "weight": 1,
+      "prompt": "What happens to old data and old devices?",
+      "options": ["Kept forever; old devices given away as they are", "Deleted occasionally", "Old devices are wiped before disposal", "A retention schedule; data archived or securely destroyed on time"],
+      "why": "The last stages of the data life cycle are the ones most often skipped, and old laptops leak.",
+      "framework": "Data life cycle · Archive and destroy",
+      "fix": "Wipe every device before it leaves and set how long each kind of record is kept.",
+      "risk": { "title": "Data leaks from old devices and forgotten archives", "impact": 3, "cia": ["C"] },
+      "story": { "title": "Set a retention schedule and a device wipe procedure", "points": 2, "owner": "Operations" }
+    },
+    {
+      "id": "DAT-06", "discipline": "data", "weight": 1,
+      "prompt": "How do people answer questions with data?",
+      "options": ["Gut feeling", "One-off spreadsheet work", "Shared spreadsheets with pivots or charts", "Shared queries or dashboards anyone can reuse"],
+      "why": "Reusable analysis turns a one-off answer into something the whole team can check.",
+      "framework": "Analysis · Spreadsheets, SQL and visualisation",
+      "fix": "Turn your most-requested report into a shared sheet that refreshes.",
+      "story": { "title": "Turn the most-requested report into a shared, reusable sheet", "points": 3, "owner": "Analyst" }
+    },
+    {
+      "id": "DAT-07", "discipline": "data", "weight": 1,
+      "prompt": "When data informs decisions about people (hiring, pricing, service), do you check that it's fair?",
+      "options": ["Never considered", "Informally", "For some decisions", "Routinely, with the data's limits written down"],
+      "why": "Data reflects how it was collected. Left unexamined, it can quietly shut out the people you mean to serve.",
+      "framework": "Data ethics · Fairness",
+      "fix": "For one decision about people, write down who is missing from the data.",
+      "risk": { "title": "Unfair decisions from biased or incomplete data", "impact": 3, "cia": ["I"] },
+      "story": { "title": "Review one people-related decision for bias in the data", "points": 1, "owner": "Owner" }
+    },
+
+    {
+      "id": "MET-01", "discipline": "insight", "weight": 3,
+      "prompt": "Is there one number that best shows whether the organisation is succeeding?",
+      "options": ["No", "Several, and they keep changing", "Yes, but it isn't tracked regularly", "Yes, tracked and understood by everyone"],
+      "why": "A north-star metric keeps everyone pulling the same way and makes trade-offs easier to settle.",
+      "framework": "Business intelligence · North-star metric",
+      "fix": "Agree one north-star metric with the leadership team and write down exactly how it is calculated.",
+      "risk": { "title": "No shared definition of success", "impact": 3 },
+      "story": { "title": "Define the north-star metric and how it is calculated", "points": 2, "owner": "Owner" }
+    },
+    {
+      "id": "MET-02", "discipline": "insight", "weight": 2,
+      "prompt": "Are your key metrics defined, with a formula, source, owner and target?",
+      "options": ["No defined metrics", "Named but not defined", "Some written definitions", "Every key metric has a formula, source, owner and target"],
+      "why": "Two people calculating revenue differently will reach different decisions from the same data.",
+      "framework": "Business intelligence · Metric definitions",
+      "fix": "Write a one-line definition, source and owner for each of your top five metrics.",
+      "story": { "title": "Write definitions for the top five metrics", "points": 2, "owner": "Analyst" }
+    },
+    {
+      "id": "MET-03", "discipline": "insight", "weight": 2,
+      "prompt": "How do leaders see performance?",
+      "options": ["Only when someone asks", "Monthly figures arrive late and by hand", "A regular report, mostly manual", "A dashboard that refreshes itself, reviewed on a fixed rhythm"],
+      "why": "Near-real-time monitoring shows a problem while you can still do something about it.",
+      "framework": "Business intelligence · Monitoring",
+      "fix": "Pick a weekly review slot and put the top five metrics on one page that updates itself.",
+      "risk": { "title": "Problems spotted too late to act", "impact": 3, "cia": ["A"] },
+      "story": { "title": "Build a self-refreshing one-page metrics dashboard", "points": 5, "owner": "Analyst" }
+    },
+    {
+      "id": "MET-04", "discipline": "insight", "weight": 1,
+      "prompt": "Before building a report, do you ask its readers what decision it supports?",
+      "options": ["No, we send what we have", "Sometimes", "Usually", "Always, with the request written down"],
+      "why": "A report built without its reader in mind answers nobody's question.",
+      "framework": "Business intelligence · Stakeholder requirements",
+      "fix": "For each regular report, write the decision it supports and who makes it. Drop the ones with no answer.",
+      "story": { "title": "Document stakeholder requirements for each recurring report", "points": 2, "owner": "Analyst" }
+    },
+    {
+      "id": "MET-05", "discipline": "insight", "weight": 1,
+      "prompt": "When you investigate a business question, is there a method?",
+      "options": ["No", "Depends on the person", "A rough plan for big questions", "A repeatable method: plan, analyse, construct, execute"],
+      "why": "A repeatable workflow (PACE: Plan, Analyze, Construct, Execute) makes analysis faster and easier to trust.",
+      "framework": "Data science · PACE workflow",
+      "fix": "Use the PACE steps on your next business question, and write a one-paragraph proposal first.",
+      "story": { "title": "Run the next analysis with the PACE workflow", "points": 2, "owner": "Analyst" }
+    },
+    {
+      "id": "MET-06", "discipline": "insight", "weight": 1,
+      "prompt": "How are findings shared with decision-makers?",
+      "options": ["Raw spreadsheets", "Long emails or slide decks", "Short summaries, sometimes", "A one-page executive summary with a clear recommendation"],
+      "why": "An insight only counts when a busy person can act on it in two minutes.",
+      "framework": "Business intelligence · Executive summaries",
+      "fix": "Write your next report as one page: what we found, why it matters, what we recommend.",
+      "story": { "title": "Adopt a one-page executive summary template", "points": 1, "owner": "Analyst" }
+    },
+    {
+      "id": "MET-07", "discipline": "insight", "weight": 1,
+      "prompt": "Do reports say where the numbers came from and what they can't tell you?",
+      "options": ["Never", "Rarely", "Sometimes", "Always: source, date range and known gaps"],
+      "why": "A number without its context invites the wrong conclusion.",
+      "framework": "Business intelligence · Context and data limits",
+      "fix": "Add a source line and a 'what this doesn't show' line to every chart.",
+      "risk": { "title": "Decisions made on misread numbers", "impact": 3, "cia": ["I"] },
+      "story": { "title": "Add sources and limitations to every recurring report", "points": 1, "owner": "Analyst" }
+    },
+
+    {
+      "id": "AI-01", "discipline": "ai", "weight": 2,
+      "prompt": "Have you identified where AI tools could save your team time?",
+      "options": ["Not yet", "Individuals experiment on their own", "A few agreed uses, like drafting or summarising", "A list of use cases with owners, measured for time saved"],
+      "why": "AI pays off on specific, repeated tasks, not as a general idea.",
+      "framework": "AI · Finding use cases",
+      "fix": "Ask each team for two weekly tasks that involve writing, summarising or sorting information.",
+      "story": { "title": "Collect and rank AI use cases from each team", "points": 2, "owner": "Owner" }
+    },
+    {
+      "id": "AI-02", "discipline": "ai", "weight": 3,
+      "prompt": "Is there guidance on what staff may and may not put into AI tools?",
+      "options": ["No guidance", "Spoken warnings", "A short written guideline", "A written policy covering data, approved tools and review of outputs"],
+      "why": "Staff already use AI. Without guidance, customer or financial data ends up in tools you don't control.",
+      "framework": "AI · Responsible use and privacy",
+      "fix": "Publish a one-page AI use policy: approved tools, data never to paste in, and when a person must check the output.",
+      "risk": { "title": "Confidential data pasted into public AI tools", "impact": 4, "cia": ["C"] },
+      "story": { "title": "Publish a one-page AI use policy", "points": 2, "owner": "Owner" }
+    },
+    {
+      "id": "AI-03", "discipline": "ai", "weight": 2,
+      "prompt": "How well do people write prompts?",
+      "options": ["One-line questions, poor results", "A few people have learned tricks", "Most give context and examples", "A shared framework and a library of prompts that work"],
+      "why": "Most weak AI output comes from thin prompts. A shared framework (task, context, references, evaluate, iterate) makes results consistent.",
+      "framework": "Prompting · Five-step framework",
+      "fix": "Teach the five-step framework in a 30-minute session and start a shared library of prompts that worked.",
+      "story": { "title": "Train the team on the five-step prompting framework and start a prompt library", "points": 2, "owner": "Team lead" }
+    },
+    {
+      "id": "AI-04", "discipline": "ai", "weight": 2,
+      "prompt": "Before AI output is used, does someone check it?",
+      "options": ["Used as it comes", "Sometimes skimmed", "Checked for important work", "Always reviewed by a person, with facts verified"],
+      "why": "AI tools can state wrong facts with confidence. A person stays responsible for everything that goes out.",
+      "framework": "AI · Hallucinations and human review",
+      "fix": "Make 'a person checked the facts' a rule for any AI-drafted text that leaves the organisation.",
+      "risk": { "title": "Errors from unchecked AI output reach customers", "impact": 3, "cia": ["I"] },
+      "story": { "title": "Add a human review step for AI-drafted external content", "points": 1, "owner": "Team lead" }
+    },
+    {
+      "id": "AI-05", "discipline": "ai", "weight": 1,
+      "prompt": "Are your documents organised well enough for AI to help with them?",
+      "options": ["Scattered and out of date", "Partly organised", "Mostly in one shared drive", "Organised, current and labelled"],
+      "why": "AI can only summarise and search what it can find. Messy files give messy answers.",
+      "framework": "AI · Readiness",
+      "fix": "Archive outdated files and agree a folder structure for the shared drive.",
+      "story": { "title": "Clean up and structure the shared drive", "points": 3, "owner": "Operations" }
+    },
+    {
+      "id": "AI-06", "discipline": "ai", "weight": 1,
+      "prompt": "Do people understand what AI can and can't do?",
+      "options": ["Little understanding; fear or overconfidence", "Some curiosity, no shared understanding", "Most know the basics and the limits", "The basics are understood, and a few champions coach others"],
+      "why": "Knowing how AI works (patterns learned from data, not understanding) sets realistic expectations.",
+      "framework": "AI · Capabilities and limits",
+      "fix": "Name one AI champion and run a show-and-tell of real uses and real failures.",
+      "story": { "title": "Appoint an AI champion and run a show-and-tell", "points": 1, "owner": "Team lead" }
+    },
+    {
+      "id": "AI-07", "discipline": "ai", "weight": 1,
+      "prompt": "Do you know whether AI tools are saving time or money?",
+      "options": ["No idea", "Anecdotes", "Rough estimates", "Tracked against the use-case list"],
+      "why": "Measuring keeps the useful tools and drops the costly ones.",
+      "framework": "AI · Measuring value",
+      "fix": "For each AI use case, note the minutes saved each week for one month.",
+      "story": { "title": "Track time saved per AI use case for a month", "points": 1, "owner": "Analyst" },
+      "metric": { "name": "Hours saved per month by AI use cases", "target": "Set after the first month" }
+    },
+
+    {
+      "id": "CX-01", "discipline": "customer", "weight": 2,
+      "prompt": "How well do you know the people you serve and the problems they bring?",
+      "options": ["We assume", "Anecdotes from frontline staff", "Occasional conversations or surveys", "Regular conversations, written up as user needs"],
+      "why": "Services built on assumptions miss what people actually need.",
+      "framework": "UX · User-centred design",
+      "fix": "Talk to five customers this month and write down, in their words, the problem they came to solve.",
+      "risk": { "title": "Building for assumptions instead of real needs", "impact": 3 },
+      "story": { "title": "Run five customer interviews and write up their needs", "points": 3, "owner": "Owner" }
+    },
+    {
+      "id": "CX-02", "discipline": "customer", "weight": 2,
+      "prompt": "How do customers tell you something is wrong, and what happens next?",
+      "options": ["They complain elsewhere, or leave", "Complaints arrive in many places", "One channel; issues fixed case by case", "One channel, tracked, with patterns reviewed monthly"],
+      "why": "Every complaint is free research, and the patterns tell you what to fix first.",
+      "framework": "UX · Feedback loops",
+      "fix": "Set up one place where every complaint is logged with a category.",
+      "risk": { "title": "Customers lost without anyone noticing why", "impact": 3 },
+      "story": { "title": "Create a single tracked feedback channel", "points": 2, "owner": "Operations" },
+      "metric": { "name": "Complaints resolved within a week", "target": "90% or more" }
+    },
+    {
+      "id": "CX-03", "discipline": "customer", "weight": 2,
+      "prompt": "Can people with disabilities, or with older phones, use your website, forms and documents?",
+      "options": ["Never checked", "We think so", "We've checked the basics, like contrast and text size", "Tested with assistive technology, and fixed"],
+      "why": "Accessible design works better for everyone and keeps you open to every customer.",
+      "framework": "UX · Accessibility and assistive technology",
+      "fix": "Try your main form with only a keyboard, then with your phone's screen reader, and fix whatever blocks you.",
+      "risk": { "title": "Excluding people who use assistive technology", "impact": 3 },
+      "story": { "title": "Run an accessibility check on the website and main forms", "points": 3, "owner": "Designer" }
+    },
+    {
+      "id": "CX-04", "discipline": "customer", "weight": 1,
+      "prompt": "Does your customer journey work well on a phone?",
+      "options": ["Not really", "It loads but is hard to use", "It works, with rough edges", "Designed for phones first and tested on real devices"],
+      "why": "Many customers meet you on a phone before anything else.",
+      "framework": "UX · Designing across platforms",
+      "fix": "Complete your own booking or purchase on a phone and list every point of friction.",
+      "story": { "title": "Walk the customer journey on a phone and fix the top three frictions", "points": 3, "owner": "Designer" }
+    },
+    {
+      "id": "CX-05", "discipline": "customer", "weight": 1,
+      "prompt": "When designing a service, do you consider people unlike your typical customer (language, literacy, income)?",
+      "options": ["No", "Occasionally", "For major changes", "Always, with equity questions in the design brief"],
+      "why": "Designing for the people at the edges usually improves the experience for everyone.",
+      "framework": "UX · Inclusive and equity-focused design",
+      "fix": "Add a local-language option and plain wording to your most used form.",
+      "story": { "title": "Review the main service for language and literacy barriers", "points": 2, "owner": "Designer" }
+    },
+    {
+      "id": "CX-06", "discipline": "customer", "weight": 1,
+      "prompt": "Before launching something new, do you test it with real users?",
+      "options": ["No, we launch and see", "We ask friends and staff", "Quick tests with a few customers", "Prototype, test, then build, often in a short design sprint"],
+      "why": "A rough prototype shown to five people catches most problems before they cost money.",
+      "framework": "UX · Design thinking and design sprints",
+      "fix": "Before your next change, show a paper or slide prototype to five customers.",
+      "story": { "title": "Run a one-week design sprint on the next change", "points": 5, "owner": "Designer" }
+    },
+    {
+      "id": "CX-07", "discipline": "customer", "weight": 1,
+      "prompt": "Do customers get the same quality of service whoever they deal with?",
+      "options": ["It depends entirely on who answers", "Some shared habits", "Written guidelines for common situations", "Standards, templates and regular review"],
+      "why": "Consistency is what turns a good interaction into a reputation.",
+      "framework": "UX · Usable, equitable, enjoyable, useful",
+      "fix": "Write response templates for the five most common customer requests.",
+      "story": { "title": "Write service templates for the five most common requests", "points": 2, "owner": "Operations" }
+    },
+
+    {
+      "id": "DEL-01", "discipline": "delivery", "weight": 3,
+      "prompt": "When a project starts, are its goal, scope and success criteria written down?",
+      "options": ["Rarely", "The goal, informally", "A short brief for big projects", "Every project has a charter: goal, scope, owner, deliverables, success measures"],
+      "why": "Many failed projects fail at the start, when nobody agreed what 'done' meant.",
+      "framework": "Project management · Initiation",
+      "fix": "Write a one-page charter for the project that matters most right now.",
+      "risk": { "title": "Projects drift because scope was never agreed", "impact": 3 },
+      "story": { "title": "Write a one-page charter for the top project", "points": 2, "owner": "Project lead" }
+    },
+    {
+      "id": "DEL-02", "discipline": "delivery", "weight": 2,
+      "prompt": "How are tasks, owners and deadlines tracked?",
+      "options": ["In people's heads", "In chats and emails", "In a shared list or board", "On a shared board with owners, dates and dependencies, updated weekly"],
+      "why": "Work you can see can be shared, prioritised and finished.",
+      "framework": "Project management · Planning",
+      "fix": "Move current work onto one shared board with an owner on every card.",
+      "risk": { "title": "Work falls between owners and deadlines slip", "impact": 3 },
+      "story": { "title": "Move all active work onto one shared board", "points": 2, "owner": "Project lead" },
+      "metric": { "name": "Work items finished on their planned date", "target": "80% or more" }
+    },
+    {
+      "id": "DEL-03", "discipline": "delivery", "weight": 1,
+      "prompt": "Do you choose how to run a project based on its nature, fixed or likely to change?",
+      "options": ["We don't think about it", "Everything is run the same way", "Sometimes", "Yes: Waterfall for fixed scope, Agile for changing needs"],
+      "why": "Fixed-scope work rewards planning up front. Uncertain work rewards short cycles and feedback.",
+      "framework": "Project management · Waterfall, Agile, Lean",
+      "fix": "For each active project, ask whether the requirements are likely to change, and pick the approach to match.",
+      "story": { "title": "Choose a delivery approach for each active project", "points": 1, "owner": "Project lead" }
+    },
+    {
+      "id": "DEL-04", "discipline": "delivery", "weight": 2,
+      "prompt": "Does work ship in small pieces that users see early?",
+      "options": ["Big launches after long silence", "Occasionally split up", "Often delivered in stages", "Short cycles of one to two weeks, with a review at the end of each"],
+      "why": "Delivering working pieces early surfaces wrong turns while they are still cheap to fix.",
+      "framework": "Agile · Iterative delivery with Scrum",
+      "fix": "Split the next big piece of work into two-week chunks with something to show at the end of each.",
+      "story": { "title": "Run work in two-week sprints with a review", "points": 3, "owner": "Project lead" }
+    },
+    {
+      "id": "DEL-05", "discipline": "delivery", "weight": 1,
+      "prompt": "After a project or cycle, does the team reflect on what to change?",
+      "options": ["Never", "Only after failures", "Sometimes", "Every cycle, and the changes are tracked"],
+      "why": "Teams that inspect and adapt improve every cycle. Teams that don't repeat their mistakes.",
+      "framework": "Agile · Retrospectives",
+      "fix": "Hold a 30-minute retrospective: what went well, what didn't, one thing to change.",
+      "story": { "title": "Hold a retrospective at the end of every cycle", "points": 1, "owner": "Team lead" }
+    },
+    {
+      "id": "DEL-06", "discipline": "delivery", "weight": 1,
+      "prompt": "When you change a process or a tool, how do you bring people along?",
+      "options": ["Announce it and hope", "Tell people by email", "Explain why and train people", "Involve people early, train them, and check adoption afterwards"],
+      "why": "The best plan fails if the people it affects don't understand it or were never heard.",
+      "framework": "Project management · Change management",
+      "fix": "For your next change, name who it affects, what's in it for them, and how you'll know it stuck.",
+      "risk": { "title": "Changes rejected by the people who must use them", "impact": 2 },
+      "story": { "title": "Write a simple change plan for the next process change", "points": 2, "owner": "Project lead" }
+    },
+    {
+      "id": "DEL-07", "discipline": "delivery", "weight": 1,
+      "prompt": "Do projects track their risks and what they depend on?",
+      "options": ["No", "In the project lead's head", "Listed at the start", "A risk register reviewed regularly"],
+      "why": "Writing risks down early turns surprises into decisions.",
+      "framework": "Project management · Risk management",
+      "fix": "Add a risks column to your project board and review it weekly.",
+      "risk": { "title": "Unplanned surprises derail delivery", "impact": 3 },
+      "story": { "title": "Start a risk register for active projects", "points": 1, "owner": "Project lead" }
+    },
+
+    {
+      "id": "TEAM-01", "discipline": "team", "weight": 3,
+      "prompt": "Can people admit mistakes or raise concerns without fear?",
+      "options": ["Mistakes get hidden", "Only with some people", "Mostly", "Yes, and leaders show the way"],
+      "why": "Google's research on effective teams found psychological safety mattered more than anything else.",
+      "framework": "Team effectiveness · Psychological safety",
+      "fix": "In your next meeting, share a mistake you made and what you learned, and thank the next person who raises a concern.",
+      "risk": { "title": "Problems stay hidden until they become crises", "impact": 3 },
+      "story": { "title": "Leaders model admitting mistakes; add a concerns slot to team meetings", "points": 1, "owner": "Owner" }
+    },
+    {
+      "id": "TEAM-02", "discipline": "team", "weight": 2,
+      "prompt": "When people commit to something, does it get done on time and well?",
+      "options": ["Rarely", "Depends on the person", "Usually", "Reliably, and slips are flagged early"],
+      "why": "Teams move faster when they can count on each other.",
+      "framework": "Team effectiveness · Dependability",
+      "fix": "Make commitments visible on the shared board and flag slips at the weekly check-in.",
+      "story": { "title": "Make commitments visible and review them weekly", "points": 1, "owner": "Team lead" }
+    },
+    {
+      "id": "TEAM-03", "discipline": "team", "weight": 2,
+      "prompt": "Does everyone know their role, their goals and how decisions are made?",
+      "options": ["No", "Roughly", "Roles yes, goals less so", "Roles, goals and decision rights are written and understood"],
+      "why": "Clear roles and goals stop work being done twice, or not at all.",
+      "framework": "Team effectiveness · Structure and clarity",
+      "fix": "Write a one-line role and two goals for each person and share them with the team.",
+      "risk": { "title": "Duplicated or dropped work from unclear roles", "impact": 3 },
+      "story": { "title": "Write roles, goals and decision rights for each person", "points": 2, "owner": "Owner" }
+    },
+    {
+      "id": "TEAM-04", "discipline": "team", "weight": 1,
+      "prompt": "Do people see how their work matters to the organisation and to the people you serve?",
+      "options": ["No", "Some do", "Most do", "Yes; leaders connect daily work to outcomes regularly"],
+      "why": "Seeing the impact of your work is what keeps effort going on hard days.",
+      "framework": "Team effectiveness · Meaning and impact",
+      "fix": "Share one customer outcome at every team meeting and name who made it possible.",
+      "story": { "title": "Share a customer outcome at each team meeting", "points": 1, "owner": "Team lead" }
+    },
+    {
+      "id": "TEAM-05", "discipline": "team", "weight": 2,
+      "prompt": "Do managers hold regular one-to-ones focused on growth?",
+      "options": ["Never", "Only at appraisal time", "Occasionally", "Regularly, with development goals"],
+      "why": "A manager's job shifts from doing the work to helping the team succeed, and one-to-ones are where that happens.",
+      "framework": "People management · Manager mindset",
+      "fix": "Book a 30-minute one-to-one every two weeks with each direct report.",
+      "risk": { "title": "Good people leave without warning", "impact": 3 },
+      "story": { "title": "Start fortnightly one-to-ones", "points": 1, "owner": "Team lead" }
+    },
+    {
+      "id": "TEAM-06", "discipline": "team", "weight": 1,
+      "prompt": "Is learning built into the work?",
+      "options": ["No time for it", "Self-driven only", "Some training budget", "Time set aside, and lessons shared across the team"],
+      "why": "Teams that learn together adapt faster than teams that only hire for skills.",
+      "framework": "People management · Learning culture",
+      "fix": "Set aside one hour a fortnight for a team member to teach something they learned.",
+      "story": { "title": "Start a fortnightly team learning hour", "points": 1, "owner": "Team lead" }
+    },
+    {
+      "id": "TEAM-07", "discipline": "team", "weight": 1,
+      "prompt": "Does the team work well with other teams, partners and leadership?",
+      "options": ["Friction and surprises", "Through a few personal ties", "Regular contact with key partners", "Clear relationships, shared plans and regular updates up and across"],
+      "why": "Much of a team's impact depends on people outside it, and allies get problems solved faster.",
+      "framework": "People management · Managing up and across",
+      "fix": "Map the five people outside the team you depend on most and book a short check-in with each.",
+      "story": { "title": "Map key stakeholders and set up regular check-ins", "points": 1, "owner": "Team lead" }
+    }
+  ]
+}
