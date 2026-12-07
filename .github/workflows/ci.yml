@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - name: Typecheck and build
+        run: npm run build
+      - name: Engine unit tests
+        run: npm test
+      - name: Python toolkit tests
+        run: python -m unittest discover tools
+      - name: Install browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: End-to-end tests
+        run: npx playwright test
+        env:
+          CI: true
